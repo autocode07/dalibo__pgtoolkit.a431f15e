@@ -210,7 +210,6 @@ class ServiceFile:
 
         .. note:: Comments are not preserved.
         """
-        config = self.config
 
         def _write(fo: IO[str]) -> None:
             config.write(fo, space_around_delimiters=False)
