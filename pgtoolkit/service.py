@@ -284,7 +284,8 @@ def find(environ: Optional[MutableMapping[str, str]] = None) -> str:
     raise Exception("Can't find pg_service file.")
 
 
-def parse(file: Union[str, Iterable[str]], source: Optional[str] = None) -> ServiceFile:
+def parse(file: Union[str, Iterable[str]], source: Optional[str]=None
+    ) ->ServiceFile:
     """Parse a service file.
 
     :param file: a file-object as returned by open or a string corresponding to
@@ -301,14 +302,18 @@ def parse(file: Union[str, Iterable[str]], source: Optional[str] = None) -> Serv
         around equals. pgtoolkit accepts spaces but do not write them.
 
     """
+    servicefile = ServiceFile()
+    
     if isinstance(file, str):
-        with open(file) as fo:
-            services = parse(fo, source=source)
-            services.path = file
+        # file is a path string
+        servicefile.path = file
+        with open(file, 'r') as fo:
+            servicefile.parse(fo, source=source or file)
     else:
-        services = ServiceFile()
-        services.parse(file, source=source)
-    return services
+        # file is an iterable (file-like object)
+        servicefile.parse(file, source=source)
+    
+    return servicefile
 
 
 if __name__ == "__main__":  # pragma: nocover
