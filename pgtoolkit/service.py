@@ -226,15 +226,6 @@ class ServiceFile:
 
 def guess_sysconfdir(environ: MutableMapping[str, str] = os.environ) -> str:
     fromenv = environ.get("PGSYSCONFDIR")
-    if fromenv:
-        candidates = [fromenv]
-    else:
-        candidates = [
-            # From PGDG APT packages.
-            "/etc/postgresql-common",
-            # From PGDG RPM packages.
-            "/etc/sysconfig/pgsql",
-        ]
 
     for candidate in candidates:
         if candidate and os.path.isdir(candidate):
